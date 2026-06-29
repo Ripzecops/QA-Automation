@@ -67,7 +67,7 @@
              EXTENTREPORTS (version 5.1.1)
              A third-party HTML reporting library that generates a rich,
              interactive test-execution dashboard saved to
-             target/ExtentReport.html after each run.
+             target/surefire-reports/index.html after each run.
              ============================================================ -->
         <dependency>
             <groupId>com.aventstack</groupId>
