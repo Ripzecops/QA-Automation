@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ================================================================
+         PROJECT COORDINATES
+         groupId   : The root Java package namespace for this project.
+         artifactId: The name of the compiled artifact (JAR).
+         version   : Snapshot = still in development / not released.
+         ================================================================ -->
+    <groupId>com.saucedemo</groupId>
+    <artifactId>SauceDemoAutomation</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <!-- ================================================================
+         COMPILER CONFIGURATION PROPERTIES
+         These two settings tell the Java compiler which language level
+         to use both when reading source (.java) files and when writing
+         bytecode (.class) files.  Java 17 is an LTS release chosen for
+         this assessment because it is stable, widely supported, and
+         satisfies the module's compiler requirements.
+         ================================================================ -->
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <!-- ================================================================
+         DEPENDENCY DECLARATIONS
+         Maven downloads these JAR files from Maven Central and places
+         them on the classpath so our code can import and use them.
+         ================================================================ -->
+    <dependencies>
+
+        <!-- ============================================================
+             SELENIUM JAVA (version 4.21.0)
+             The core browser-automation library. It provides WebDriver,
+             By, WebElement, Select, and all driver implementations
+             (ChromeDriver, FirefoxDriver, etc.).
+             ============================================================ -->
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>4.21.0</version>
+        </dependency>
+
+        <!-- ============================================================
+             TESTNG (version 7.10.2)
+             The testing framework used to define @Test methods, manage
+             test lifecycle hooks (@BeforeMethod / @AfterMethod), group
+             tests, and generate XML-based reports.
+             scope=test means it is NOT included in the final deliverable
+             JAR; it is only available during compilation and test runs.
+             ============================================================ -->
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>7.10.2</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- ============================================================
+             EXTENTREPORTS (version 5.1.1)
+             A third-party HTML reporting library that generates a rich,
+             interactive test-execution dashboard saved to
+             target/ExtentReport.html after each run.
+             ============================================================ -->
+        <dependency>
+            <groupId>com.aventstack</groupId>
+            <artifactId>extentreports</artifactId>
+            <version>5.1.1</version>
+        </dependency>
+
+    </dependencies>
+
+    <!-- ================================================================
+         BUILD PLUGIN CONFIGURATION
+         The maven-surefire-plugin is responsible for running TestNG
+         tests during the "test" lifecycle phase.  We point it at our
+         testng.xml suite file so Maven knows WHICH tests to run and in
+         WHAT order.
+         ================================================================ -->
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <!-- Version 3.x is required for TestNG 7.x compatibility -->
+                <version>3.2.5</version>
+                <configuration>
+                    <!-- Tell Surefire to use our testng.xml file as the
+                         test suite descriptor instead of auto-scanning. -->
+                    <suiteXmlFiles>
+                        <suiteXmlFile>testng.xml</suiteXmlFile>
+                    </suiteXmlFiles>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

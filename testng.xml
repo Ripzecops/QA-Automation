@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    testng.xml  –  TestNG Suite Descriptor
+    ===============================================================
+    PURPOSE:
+      This file is the central execution manifest for the entire test
+      suite.  The Maven Surefire plugin reads this file (configured in
+      pom.xml) and uses it to determine:
+        (1) Which test CLASSES to load and run.
+        (2) In what ORDER the <test> groups execute.
+        (3) The suite name that appears in reports.
+
+    STRUCTURE EXPLAINED:
+      <suite>   → Root element. Represents the ENTIRE test run.
+                  name       = Label shown in TestNG HTML/XML reports.
+                  verbose    = Console logging level (2 = standard detail).
+                  thread-count = 1 means sequential (no parallelism).
+
+      <test>    → A logical group of test classes.
+                  Tests inside one <test> block run SEQUENTIALLY by priority.
+                  Multiple <test> blocks would run in declaration order.
+
+      <classes> → Lists the fully-qualified class names to include.
+                  Each <class> maps to one Java test file.
+
+    WHY TWO SEPARATE <test> BLOCKS?
+      We separate AuthenticationTests and E2EShoppingTests into distinct
+      <test> blocks so that:
+        (a) TestNG produces separate pass/fail summaries per block.
+        (b) Failures in the authentication block don't skip E2E tests.
+        (c) The HTML report clearly distinguishes login tests from shopping tests.
+
+    PRIORITY ORDERING:
+      Within each class, @Test(priority = N) controls execution order.
+      Lower numbers run first.  Our priorities span 1–15 across both classes.
+    ===============================================================
+-->
+
+<suite name="SauceDemo Complete Automation Suite" verbose="2" thread-count="1">
+
+    <!-- ============================================================
+         TEST BLOCK 1: Authentication / Login Tests (TC01 – TC05)
+         Contains all login positive and negative scenarios.
+         ============================================================ -->
+    <test name="Authentication Test Pack – Login Validation">
+        <classes>
+            <!-- Fully qualified class name: package + class name -->
+            <class name="com.saucedemo.tests.AuthenticationTests"/>
+        </classes>
+    </test>
+
+    <!-- ============================================================
+         TEST BLOCK 2: End-to-End Shopping Tests (TC06 – TC15)
+         Contains cart, checkout, sort, logout, and negative checkout tests.
+         ============================================================ -->
+    <test name="E2E Shopping Test Pack – Cart, Checkout, Sort, Validation">
+        <classes>
+            <class name="com.saucedemo.tests.E2EShoppingTests"/>
+        </classes>
+    </test>
+
+</suite>
